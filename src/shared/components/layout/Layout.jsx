@@ -64,8 +64,8 @@ export const Layout = () => {
       const evId = String(d.employeeId || d.userId || '').trim();
       const evCode = String(d.employeeCode || '').trim().toUpperCase();
       if (!evId && !evCode) return true;
-      const myId = String(currentUser?._id || currentUser?.id || '').trim();
-      const myCode = String(currentUser?.employeeCode || '').trim().toUpperCase();
+      const myId = String(authUser?._id || authUser?.id || '').trim();
+      const myCode = String(authUser?.employeeCode || '').trim().toUpperCase();
       if (evId && myId && evId === myId) return true;
       if (evCode && myCode && evCode === myCode) return true;
       return false;
@@ -85,7 +85,7 @@ export const Layout = () => {
       window.removeEventListener('ems_task_timer_paused', onPause);
       window.removeEventListener('ems_task_timer_stopped', onStop);
     };
-  }, [currentUser]);
+  }, [authUser]);
 
   // Re-evaluate route access immediately whenever permissions change live
   useEffect(() => {
