@@ -2813,7 +2813,7 @@ export const DashboardPage = () => {
       ───────────────────────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* ══ LEFT COLUMN (4 cols): Profile, Birthdays, Appreciations, Leaves, WFH, Joinings ══ */}
-        <div className="lg:col-span-4 min-w-0 flex flex-col gap-4">
+        <div className="lg:col-span-4 min-w-0 order-2 lg:order-1 flex flex-col gap-4">
           {/* 1. Profile Summary Card */}
           <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
             <div className="p-4 flex items-center gap-3.5">
@@ -3179,7 +3179,7 @@ export const DashboardPage = () => {
         </div>
 
         {/* ══ RIGHT COLUMN (8 cols): Tasks/Projects Mini Row, Week Timelogs, Active Timer, My Tasks, Tickets, My Calendar, Notices ══ */}
-        <div className="lg:col-span-8 min-w-0 flex flex-col gap-4">
+        <div className="lg:col-span-8 min-w-0 order-1 lg:order-2 flex flex-col gap-4">
           {/* 1. Tasks & Projects Mini Overview Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div
