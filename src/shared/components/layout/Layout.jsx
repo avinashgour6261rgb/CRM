@@ -55,11 +55,24 @@ export const Layout = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Subtle Web Audio chimes on shift & task timer events (respects Settings -> Timer Audio Chimes)
+  // Subtle Web Audio chimes on shift & task timer events (only for currentUser's own local actions)
   useEffect(() => {
-    const onStart = () => playTimerChime('start');
-    const onPause = () => playTimerChime('pause');
-    const onStop = () => playTimerChime('stop');
+    const isMyEvent = (e) => {
+      const d = e?.detail;
+      if (!d) return true;
+      if (d.isRemote || d.remote) return false;
+      const evId = String(d.employeeId || d.userId || '').trim();
+      const evCode = String(d.employeeCode || '').trim().toUpperCase();
+      if (!evId && !evCode) return true;
+      const myId = String(currentUser?._id || currentUser?.id || '').trim();
+      const myCode = String(currentUser?.employeeCode || '').trim().toUpperCase();
+      if (evId && myId && evId === myId) return true;
+      if (evCode && myCode && evCode === myCode) return true;
+      return false;
+    };
+    const onStart = (e) => { if (isMyEvent(e)) playTimerChime('start'); };
+    const onPause = (e) => { if (isMyEvent(e)) playTimerChime('pause'); };
+    const onStop = (e) => { if (isMyEvent(e)) playTimerChime('stop'); };
     window.addEventListener('ems_clocked_in', onStart);
     window.addEventListener('ems_clocked_out', onStop);
     window.addEventListener('ems_task_timer_started', onStart);
@@ -72,7 +85,7 @@ export const Layout = () => {
       window.removeEventListener('ems_task_timer_paused', onPause);
       window.removeEventListener('ems_task_timer_stopped', onStop);
     };
-  }, []);
+  }, [currentUser]);
 
   // Re-evaluate route access immediately whenever permissions change live
   useEffect(() => {
